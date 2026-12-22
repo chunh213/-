@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大明湖｜老殘的秋日遊湖手札</title>
+<meta name="description" content="國中國文自學選文〈大明湖〉闖關學習網站">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%B6%3C/text%3E%3C/svg%3E">
+<style>
+:root{--gold:#f7c948;--blue:#4bd5ee;--go:'game.html'}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#stars{position:fixed;inset:0;width:100%;height:100%}
+#scene{position:fixed;inset:0;overflow:hidden}
+.intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 12vw;text-align:center;color:var(--blue);font-size:clamp(1.2rem,4.5vw,2.2rem);line-height:1.8;opacity:0}
+.logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold);text-align:center;opacity:0;font-weight:900}
+.logo b{font-size:clamp(4rem,24vw,13rem);letter-spacing:.08em;line-height:1.1;text-shadow:0 0 18px #f7c94866}
+.logo span{font-size:clamp(1rem,5vw,2.4rem);letter-spacing:.3em}
+.stage{position:absolute;inset:0;perspective:320px;pointer-events:none;
+ -webkit-mask-image:linear-gradient(to top,#000 55%,transparent 92%);mask-image:linear-gradient(to top,#000 55%,transparent 92%)}
+.crawl{position:absolute;left:50%;bottom:0;width:min(88vw,620px);margin-left:calc(min(88vw,620px)/-2);transform-origin:50% 100%;color:var(--gold);font-weight:700;font-size:clamp(1.25rem,5.2vw,2.3rem);line-height:1.75;text-align:justify;transform:rotateX(26deg) translateY(100%);opacity:0}
+.crawl h2{text-align:center;margin:0 0 .2em;font-size:1.05em;letter-spacing:.2em}
+.crawl h1{text-align:center;margin:0 0 1.4em;font-size:1.3em;letter-spacing:.12em}
+.crawl p{margin:0 0 1.4em;text-indent:2em}
+.play .intro{animation:intro 6s ease-in-out .3s forwards}
+.play .logo{animation:logo 9s ease-in 6.2s forwards}
+.play .crawl{animation:crawl 95s linear 10.5s forwards}
+.play .final{animation:show 2s ease 100s forwards}
+@keyframes intro{0%{opacity:0}25%,75%{opacity:1}100%{opacity:0}}
+@keyframes logo{0%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(.04)}}
+@keyframes crawl{0%{opacity:1;transform:rotateX(26deg) translateY(100%)}100%{opacity:1;transform:rotateX(26deg) translateY(calc(-100% - 170vh))}}
+@keyframes show{to{opacity:1;pointer-events:auto}}
+.final{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;opacity:0;pointer-events:none;color:var(--gold);text-align:center;font-size:clamp(1.1rem,4.5vw,1.8rem)}
+.btn{display:inline-block;color:#1b1200;background:var(--gold);border:0;border-radius:999px;padding:.7em 1.8em;font:inherit;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 0 24px #f7c94877}
+.btn:hover,.btn:focus-visible{background:#ffe08a}
+.tools{position:fixed;top:10px;right:12px;z-index:5;display:flex;gap:8px}
+.tools a,.tools button{color:var(--gold);background:#000a;border:1px solid #f7c94899;border-radius:999px;padding:.25em .9em;font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer}
+.tools a:hover,.tools button:hover{background:#f7c94833}
+@media(prefers-reduced-motion:reduce){
+ .intro,.logo{display:none}
+ .stage{position:relative;perspective:none;-webkit-mask-image:none;mask-image:none;height:auto;pointer-events:auto}
+ #scene{position:static;overflow:auto;padding:70px 0 40px}
+ html,body{overflow:auto;height:auto}
+ .crawl{position:static;margin:0 auto;transform:none;opacity:1;font-size:1.2rem}
+ .play .crawl,.play .final{animation:none}
+ .final{position:static;opacity:1;pointer-events:auto;padding:2rem 0}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<nav class="tools"><button id="again" type="button">↻ 重播</button><a href="game.html">跳過 ▶</a></nav>
+<div id="scene" class="play">
+ <div class="intro"><p>很久很久以前，在濟南城的湖畔……</p></div>
+ <div class="logo" role="img" aria-label="大明湖，老殘的秋日遊湖手札"><b>大明湖</b><span>老殘的秋日遊湖手札</span></div>
+ <div class="stage" aria-live="off">
+  <div class="crawl">
+   <h2>第一章</h2>
+   <h1>你信嗎？上船驗證</h1>
+   <p>清朝末年，濟南府。一位走方郎中，搖著串鈴走進城來。</p>
+   <p>他說，湖裡那座山，比天邊那座還好看。</p>
+   <p>沒有人能替你證明。要知道是真是假，你得自己上船。</p>
+   <p>你的任務，是登上舟、山、月、荷四座渡口，闖過十六道關卡。每闖過一個渡口，就能收回一塊失落的秋日畫卷。</p>
+   <p>小心，有些線索看起來像證據，其實是陷阱。老船夫願意給你提示，但每一次提示，都要付出一顆蓮子。</p>
+   <p>當畫卷完整，請寫下一張明信片，寄給沒能同行的朋友。</p>
+   <p>船已經在岸邊等你了。</p>
+  </div>
+ </div>
+ <div class="final"><p>選自《老殘遊記》</p><a class="btn" href="game.html">進入大明湖</a></div>
+</div>
+<script>
+(function(){
+ const c=document.getElementById('stars'),x=c.getContext('2d');
+ function draw(){c.width=innerWidth;c.height=innerHeight;x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<Math.round(c.width*c.height/3500);i++){x.globalAlpha=.25+Math.random()*.75;x.fillStyle='#fff';const r=Math.random()<.9?.7:1.4;x.fillRect(Math.random()*c.width,Math.random()*c.height,r,r)}}
+ draw();addEventListener('resize',draw);
+ const s=document.getElementById('scene');
+ document.getElementById('again').onclick=()=>{s.classList.remove('play');void s.offsetWidth;s.classList.add('play')};
+})();
+</script>
+</body>
+</html>
